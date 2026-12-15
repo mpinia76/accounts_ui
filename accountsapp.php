@@ -53,9 +53,10 @@ function myErrorHandler($errno, $errstr, $errfile, $errline){
 function fatalErrorShutdownHandler()
 {
   $last_error = error_get_last();
-  if ($last_error['type'] === E_ERROR) {
-    // fatal error
-    myErrorHandler(E_ERROR, $last_error['message'], $last_error['file'], $last_error['line']);
+  //si ya se cargó conf/errorHandler.php, el error fatal lo maneja shutdown().
+  if ($last_error !== null && $last_error['type'] === E_ERROR && !function_exists('shutdown')) {
+    // fatal error antes de inicializar la app: PHP ya lo dejó en el log del servidor.
+    echo "Ocurrió un error inesperado.";
   }
 }
 

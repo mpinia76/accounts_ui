@@ -54,7 +54,7 @@ class DepositarEfectivo extends Action{
 		} catch (RastyException $e) {
 
 			$forward->setPageName( "DepositarEfectivo" );
-			$forward->addParam( "monto", $monto );
+			$forward->addParam( "monto", (string)$monto );
 			$forward->addParam( "observaciones", $observaciones );
 
 			$forward->addError( Locale::localize($e->getMessage())  );

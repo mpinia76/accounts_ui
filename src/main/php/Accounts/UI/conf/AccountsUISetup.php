@@ -74,6 +74,9 @@ class AccountsUISetup {
 		ini_set('memory_limit', '-1');
 		ini_set('max_execution_time', '0');
 		ini_set('display_errors', '0');
+		ini_set('log_errors', '1');
+		//los avisos de funciones obsoletas (librerías de vendor) no se registran.
+		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 		date_default_timezone_set('America/Argentina/Buenos_Aires');
 
 		include_once dirname(__DIR__) . "/conf/errorHandler.php";

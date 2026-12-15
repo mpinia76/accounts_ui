@@ -52,6 +52,9 @@ class BalanceDiaFilter extends Filter{
 
         $this->fecha = new \DateTime();
 
+        //los balances no tienen grilla (evita pasar null a urlencode en Filter)
+        $this->setGridModelClazz("");
+
 		$this->setUicriteriaClazz( get_class( new UIMovimientoCuentaCriteria()) );
 
 

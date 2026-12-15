@@ -150,8 +150,8 @@ class AccountsUIUtils {
 
 	//Formato fecha yyyy-mm-dd
 	public static function differenceBetweenDates($fecha_fin, $fecha_Ini, $formato_salida = "d") {
-		$valueFI = str_replace('/', '-', $fecha_Ini);
-		$valueFF = str_replace('/', '-', $fecha_fin);
+		$valueFI = str_replace('/', '-', (string)$fecha_Ini);
+		$valueFF = str_replace('/', '-', (string)$fecha_fin);
 		$f0 = strtotime($valueFF);
 		$f1 = strtotime($valueFI);
 		if ($f0 < $f1) {
@@ -299,7 +299,7 @@ class AccountsUIUtils {
 		return $dt;*/
 	}
 
-	public static function addDays($date, $dateFormat="", $days){
+	public static function addDays($date, $dateFormat, $days){
 
 		$date->modify("+$days day");
 		return $date;
@@ -488,7 +488,7 @@ class AccountsUIUtils {
 
 	public static function strtotime($value) {
 
-		$value = str_replace('/', '-', $value);
+		$value = str_replace('/', '-', (string)$value);
 
 		return strtotime($value);
 	}
@@ -496,7 +496,7 @@ class AccountsUIUtils {
 
 	public static function newDateTime($value) {
 
-		$value = str_replace('/', '-', $value);
+		$value = str_replace('/', '-', (string)$value);
 		$time = strtotime($value);
 
 		$dateTime = new \DateTime();
@@ -553,7 +553,7 @@ class AccountsUIUtils {
 			while ( $i <= $count ) {
 				$param = $params [$i-1];
 
-				$msg = str_replace('$'.$i, $param, $msg);
+				$msg = str_replace('$'.$i, (string)$param, (string)$msg);
 
 				$i ++;
 			}
